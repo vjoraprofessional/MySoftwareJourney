@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MySofwareJourney | Postgresql</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #263247;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 25px 8%;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 65px auto;
+            padding: 25px;
+        }
+
+        h1 {
+            font-size: 48px;
+            color: #172554;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            font-size: 25px;
+            color: #2563eb;
+            margin-bottom: 25px;
+        }
+
+        .content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        }
+
+        .content h2 {
+            margin-bottom: 15px;
+            color: #172554;
+        }
+
+        .content p {
+            line-height: 1.8;
+            color: #526174;
+        }
+
+        .command {
+            background: #172554;
+            color: #dbeafe;
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 20px;
+            overflow-x: auto;
+            font-family: monospace;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        MySofwareJourney
+    </header>
+
+    <main>
+        <h1>Postgresql</h1>
+
+        <div class="subtitle">
+            Backups
+        </div>
+
+        <section class="content">
+            <h2>PostgreSQL Database Backups</h2>
+
+            <p>
+                Welcome to MySofwareJourney!
+                This section is dedicated to learning and documenting
+                PostgreSQL database backup techniques.
+            </p>
+
+            <br>
+
+            <p>
+                PostgreSQL provides the pg_dump utility to create
+                logical backups of databases.
+            </p>
+
+            <div class="command">
+                pg_dump -U username -F c -d database_name -f backup.dump
+            </div>
+
+            <br>
+
+            <p>
+                Replace the username and database name with your
+                actual PostgreSQL credentials and database details.
+                Always store backups securely and test restoration
+                regularly.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        MySofwareJourney | Learn. Build. Grow.
+    </footer>
+
+</body>
+</html>
