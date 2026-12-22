@@ -109,6 +109,23 @@
                 logical backups of databases.
             </p>
 
+            <p>
+                1. pg_dump -U rithika -Ft -f rithika_db_dump.tar -d rithika_db     > tar output and human readable. due to binary to text conversion it takes more cpu/time
+   
+	                -Ft --> F is for format t is for tar  . gzip can be used to compress output file
+	                tar output is single file, which is good for conversion. However, parallelism can't be used on tar for backup or restore
+
+
+                2.   pg_dump -U rithika -Fc  -f e:\postgresql\rithika_db_custom.custom -d rithika_db  --> custom backup. it's not human readable. no parallel for backup. 
+			           but 	restore can be done in parallel. backup is compressed by default.
+
+                3. pg_dump -U rithika -Fd  -f e:\postgresql\rithika_db_directoryFormat -d rithika_db
+                   pg_dump -U rithika -Fd -j 4  -f e:\postgresql\rithika_db_directoryFormat2 -d rithika_db
+
+	                parallelism can be used in directory format(-Fd) during backup & retsore
+
+            </p>
+
             <div class="command">
                 pg_dump -U username -F c -d database_name -f backup.dump
             </div>
