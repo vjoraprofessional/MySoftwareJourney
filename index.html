@@ -4,7 +4,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>MySoftwareJourney | PostgreSQL Backups</title>
 
 <style>
@@ -30,11 +29,10 @@ header {
 
 header h2 {
     font-size: 25px;
-    letter-spacing: 0.5px;
 }
 
 .container {
-    max-width: 1050px;
+    max-width: 1100px;
     margin: 45px auto;
     padding: 0 22px;
 }
@@ -43,7 +41,7 @@ header h2 {
     margin-bottom: 30px;
 }
 
-.page-heading .label {
+.label {
     color: #336791;
     font-size: 13px;
     font-weight: bold;
@@ -62,21 +60,7 @@ header h2 {
     font-weight: 500;
 }
 
-.intro {
-    background: white;
-    padding: 25px;
-    border-radius: 10px;
-    border-left: 5px solid #336791;
-    margin-bottom: 30px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
-}
-
-.intro h3 {
-    color: #142d4e;
-    margin-bottom: 10px;
-}
-
-.backup-card {
+.intro, .backup-card {
     background: white;
     padding: 25px;
     margin-bottom: 22px;
@@ -84,7 +68,11 @@ header h2 {
     box-shadow: 0 3px 12px rgba(0,0,0,0.05);
 }
 
-.backup-card h3 {
+.intro {
+    border-left: 5px solid #336791;
+}
+
+h3 {
     color: #142d4e;
     font-size: 21px;
     margin-bottom: 12px;
@@ -120,6 +108,7 @@ header h2 {
     border-radius: 6px;
     color: #334155;
     font-size: 14px;
+    margin-top: 12px;
 }
 
 .backup-card ul {
@@ -128,7 +117,55 @@ header h2 {
 }
 
 .backup-card li {
-    margin-bottom: 5px;
+    margin-bottom: 7px;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    margin-top: 18px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+    font-size: 14px;
+}
+
+th {
+    background: #142d4e;
+    color: white;
+    padding: 14px;
+    text-align: left;
+}
+
+td {
+    padding: 13px 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tr:nth-child(even) {
+    background: #f1f5f9;
+}
+
+td.center {
+    text-align: center;
+    font-size: 17px;
+}
+
+.yes {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.no {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.section-number {
+    color: #336791;
+    font-weight: bold;
 }
 
 footer {
@@ -145,7 +182,7 @@ footer {
         font-size: 34px;
     }
 
-    .backup-card {
+    .backup-card, .intro {
         padding: 18px;
     }
 
@@ -164,82 +201,191 @@ footer {
 
 <main class="container">
 
-    <section class="page-heading">
-        <div class="label">DATABASE LEARNING NOTES</div>
-        <h1>PostgreSQL</h1>
-        <h2>Backups</h2>
-    </section>
+<section class="page-heading">
+    <div class="label">DATABASE LEARNING NOTES</div>
+    <h1>PostgreSQL</h1>
+    <h2>Backups</h2>
+</section>
 
-    <section class="intro">
-        <h3>PostgreSQL Database Backups</h3>
-        <p>
-            Database backups are essential for protecting data
-            and ensuring business continuity. PostgreSQL provides
-            the pg_dump utility to create logical backups.
-        </p>
-        <p>
-            Below are commonly used backup formats and their
-            corresponding commands.
-        </p>
-    </section>
+<section class="intro">
+    <h3>PostgreSQL Database Backups</h3>
+    <p>
+        Database backups are essential for protecting data
+        and ensuring business continuity. PostgreSQL provides
+        utilities such as pg_dump and pg_dumpall to create
+        logical backups at database and cluster levels.
+    </p>
+</section>
 
-    <section class="backup-card">
-        <h3>1. Tar Format <span class="badge">-Ft</span></h3>
-        <p>
-            Creates a backup in TAR archive format.
-            The backup is stored as a single archive file.
-        </p>
+<section class="backup-card">
+    <h3>1. TAR Format <span class="badge">-Ft</span></h3>
+    <p>Creates a backup in TAR archive format.</p>
+    <div class="command">pg_dump -U rithika -Ft -f rithika_db_dump.tar -d rithika_db</div>
+    <div class="note">
+        <strong>Note:</strong> TAR format does not support parallel
+        dump or parallel restore. External compression tools such
+        as gzip can be used.
+    </div>
+</section>
 
-        <div class="command">pg_dump -U rithika -Ft -f rithika_db_dump.tar -d rithika_db</div>
+<section class="backup-card">
+    <h3>2. Custom Format <span class="badge">-Fc</span></h3>
+    <p>Creates a PostgreSQL custom-format archive.</p>
+    <div class="command">pg_dump -U rithika -Fc -f rithika_db_custom.custom -d rithika_db</div>
+    <div class="note">
+        <strong>Note:</strong> Supports built-in compression and
+        parallel restore using pg_restore.
+    </div>
+</section>
 
-        <div class="note">
-            <strong>Note:</strong> TAR format does not support
-            parallel backup or parallel restore.
-        </div>
-    </section>
+<section class="backup-card">
+    <h3>3. Directory Format <span class="badge">-Fd</span></h3>
+    <p>Creates a backup in directory format, useful for large databases.</p>
+    <div class="command">pg_dump -U rithika -Fd -j 4 -f rithika_db_directoryFormat -d rithika_db</div>
+    <div class="note">
+        <strong>Note:</strong> Supports parallel dump and parallel
+        restore. The -j 4 option uses four parallel jobs.
+    </div>
+</section>
 
-    <section class="backup-card">
-        <h3>2. Custom Format <span class="badge">-Fc</span></h3>
-        <p>
-            Creates a PostgreSQL custom-format archive.
-            This format is commonly used because it supports
-            flexible restoration.
-        </p>
+<section class="backup-card">
+    <h3>Backup Format Comparison</h3>
+    <p>Comparison of the three PostgreSQL backup formats:</p>
 
-        <div class="command">pg_dump -U rithika -Fc -f rithika_db_custom.custom -d rithika_db</div>
+    <div class="table-wrapper">
+    <table>
+        <thead>
+            <tr>
+                <th>Feature</th>
+                <th>TAR</th>
+                <th>Custom</th>
+                <th>Directory</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Compression</td>
+                <td>External (gzip)</td>
+                <td>Built-in</td>
+                <td>Built-in</td>
+            </tr>
+            <tr>
+                <td>Parallel dump</td>
+                <td class="center no">❌</td>
+                <td class="center no">❌</td>
+                <td class="center yes">✅</td>
+            </tr>
+            <tr>
+                <td>Parallel restore</td>
+                <td class="center no">❌</td>
+                <td class="center yes">✅</td>
+                <td class="center yes">✅</td>
+            </tr>
+            <tr>
+                <td>Output structure</td>
+                <td>Single file</td>
+                <td>Single file</td>
+                <td>Multiple files</td>
+            </tr>
+            <tr>
+                <td>Human-readable</td>
+                <td class="center yes">✅</td>
+                <td class="center no">❌</td>
+                <td class="center no">❌</td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
 
-        <div class="note">
-            <strong>Note:</strong> Custom format supports
-            compression and parallel restore using pg_restore.
-        </div>
-    </section>
+    <div class="note">
+        <strong>Remember:</strong> A plain SQL dump is human-readable.
+        TAR, Custom and Directory are archive formats, not plain SQL.
+    </div>
+</section>
 
-    <section class="backup-card">
-        <h3>3. Directory Format <span class="badge">-Fd</span></h3>
-        <p>
-            Creates a backup in directory format.
-            This format is useful for large databases.
-        </p>
+<section class="backup-card">
+    <h3><span class="section-number">4.</span> Backup Single Table</h3>
+    <p>
+        The -t option allows us to back up a specific table.
+        The schema name can also be specified along with the table name.
+    </p>
 
-        <div class="command">pg_dump -U rithika -Fd -j 4 -f rithika_db_directoryFormat -d rithika_db</div>
+    <div class="command">pg_dump -U rithika -t rithika_schema.rithika_table -d rithika_db -f e:\postgresql\rithika_table_plaintext.txt</div>
 
-        <div class="note">
-            <strong>Note:</strong> Directory format supports
-            parallel backup. The <strong>-j 4</strong> option
-            uses four parallel jobs.
-        </div>
-    </section>
+    <div class="note">
+        <strong>Note:</strong> This command creates a plain-text SQL
+        backup of the specified table.
+    </div>
+</section>
 
-    <section class="backup-card">
-        <h3>Important Backup Practices</h3>
-        <ul>
-            <li>Schedule database backups regularly.</li>
-            <li>Store backup files in a secure location.</li>
-            <li>Maintain copies in a separate storage location.</li>
-            <li>Test database restoration periodically.</li>
-            <li>Monitor backup jobs and verify their completion.</li>
-        </ul>
-    </section>
+<section class="backup-card">
+    <h3><span class="section-number">5.</span> Backup Schema Only</h3>
+    <p>
+        The -n option allows us to back up a particular schema
+        and its objects.
+    </p>
+
+    <div class="command">pg_dump -U rithika -n rithika_schema -d rithika_db -f e:\postgresql\rithika_schema_plaintext.txt</div>
+
+    <div class="note">
+        <strong>Note:</strong> This command backs up the selected
+        schema, including its contained objects and data.
+    </div>
+</section>
+
+<section class="backup-card">
+    <h3><span class="section-number">6.</span> Backup All Databases – pg_dumpall</h3>
+
+    <p>
+        The pg_dump utility cannot export all databases in a
+        PostgreSQL cluster in a single operation. It needs to
+        be executed database by database.
+    </p>
+
+    <p style="margin-top:12px;">
+        Also, pg_dump does not export cluster-wide global objects
+        such as roles and tablespaces.
+    </p>
+
+    <div class="note">
+        <strong>Solution:</strong> pg_dumpall comes in handy in
+        these scenarios. It can export all databases along with
+        global objects such as roles and tablespaces.
+    </div>
+
+    <div class="command">pg_dumpall -U rithika -f e:\postgresql\full_cluster_backup.sql</div>
+</section>
+
+<section class="backup-card">
+    <h3><span class="section-number">7.</span> pg_dumpall Limitations</h3>
+
+    <p>
+        As of PostgreSQL 17, pg_dumpall does not provide the
+        custom (-Fc) or directory (-Fd) archive-format options.
+    </p>
+
+    <p style="margin-top:12px;">
+        As a result, pg_dumpall does not offer a parallel dump
+        option like pg_dump with directory format.
+    </p>
+
+    <div class="note">
+        <strong>Important:</strong> pg_dumpall produces a plain-text
+        SQL script. For parallel backups, pg_dump with directory
+        format (-Fd) can be used separately for individual databases.
+    </div>
+</section>
+
+<section class="backup-card">
+    <h3>Important Backup Practices</h3>
+    <ul>
+        <li>Schedule database backups regularly.</li>
+        <li>Store backup files in a secure location.</li>
+        <li>Maintain copies in a separate storage location.</li>
+        <li>Test database restoration periodically.</li>
+        <li>Monitor backup jobs and verify their completion.</li>
+    </ul>
+</section>
 
 </main>
 
