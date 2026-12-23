@@ -2,148 +2,250 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MySofwareJourney | Postgresql</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<title>MySoftwareJourney | PostgreSQL Backups</title>
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f7fb;
-            color: #263247;
-        }
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-        header {
-            background: #172554;
-            color: white;
-            padding: 25px 8%;
-            font-size: 25px;
-            font-weight: bold;
-        }
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    line-height: 1.7;
+}
 
-        main {
-            max-width: 1000px;
-            margin: 65px auto;
-            padding: 25px;
-        }
+header {
+    background: #142d4e;
+    color: white;
+    padding: 22px 8%;
+    border-bottom: 4px solid #336791;
+}
 
-        h1 {
-            font-size: 48px;
-            color: #172554;
-            margin-bottom: 12px;
-        }
+header h2 {
+    font-size: 25px;
+    letter-spacing: 0.5px;
+}
 
-        .subtitle {
-            font-size: 25px;
-            color: #2563eb;
-            margin-bottom: 25px;
-        }
+.container {
+    max-width: 1050px;
+    margin: 45px auto;
+    padding: 0 22px;
+}
 
-        .content {
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
-        }
+.page-heading {
+    margin-bottom: 30px;
+}
 
-        .content h2 {
-            margin-bottom: 15px;
-            color: #172554;
-        }
+.page-heading .label {
+    color: #336791;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
 
-        .content p {
-            line-height: 1.8;
-            color: #526174;
-        }
+.page-heading h1 {
+    font-size: 42px;
+    color: #142d4e;
+    margin-top: 8px;
+}
 
-        .command {
-            background: #172554;
-            color: #dbeafe;
-            padding: 18px;
-            border-radius: 8px;
-            margin-top: 20px;
-            overflow-x: auto;
-            font-family: monospace;
-        }
+.page-heading h2 {
+    font-size: 25px;
+    color: #336791;
+    font-weight: 500;
+}
 
-        footer {
-            text-align: center;
-            padding: 30px;
-            color: #64748b;
-        }
-    </style>
+.intro {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    border-left: 5px solid #336791;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.intro h3 {
+    color: #142d4e;
+    margin-bottom: 10px;
+}
+
+.backup-card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 22px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+.backup-card h3 {
+    color: #142d4e;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.badge {
+    display: inline-block;
+    background: #e0effa;
+    color: #24547a;
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-left: 8px;
+}
+
+.command {
+    background: #101c30;
+    color: #d6e9ff;
+    padding: 18px;
+    margin: 15px 0;
+    border-radius: 7px;
+    overflow-x: auto;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.note {
+    background: #f0f7fc;
+    padding: 13px 16px;
+    border-radius: 6px;
+    color: #334155;
+    font-size: 14px;
+}
+
+.backup-card ul {
+    padding-left: 22px;
+    margin-top: 10px;
+}
+
+.backup-card li {
+    margin-bottom: 5px;
+}
+
+footer {
+    background: #142d4e;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 22px;
+    margin-top: 50px;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .page-heading h1 {
+        font-size: 34px;
+    }
+
+    .backup-card {
+        padding: 18px;
+    }
+
+    .command {
+        font-size: 12px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        MySofwareJourney
-    </header>
+<header>
+    <h2>MySoftwareJourney</h2>
+</header>
 
-    <main>
-        <h1>Postgresql</h1>
+<main class="container">
 
-        <div class="subtitle">
-            Backups
+    <section class="page-heading">
+        <div class="label">DATABASE LEARNING NOTES</div>
+        <h1>PostgreSQL</h1>
+        <h2>Backups</h2>
+    </section>
+
+    <section class="intro">
+        <h3>PostgreSQL Database Backups</h3>
+        <p>
+            Database backups are essential for protecting data
+            and ensuring business continuity. PostgreSQL provides
+            the pg_dump utility to create logical backups.
+        </p>
+        <p>
+            Below are commonly used backup formats and their
+            corresponding commands.
+        </p>
+    </section>
+
+    <section class="backup-card">
+        <h3>1. Tar Format <span class="badge">-Ft</span></h3>
+        <p>
+            Creates a backup in TAR archive format.
+            The backup is stored as a single archive file.
+        </p>
+
+        <div class="command">pg_dump -U rithika -Ft -f rithika_db_dump.tar -d rithika_db</div>
+
+        <div class="note">
+            <strong>Note:</strong> TAR format does not support
+            parallel backup or parallel restore.
         </div>
+    </section>
 
-        <section class="content">
-            <h2>PostgreSQL Database Backups</h2>
+    <section class="backup-card">
+        <h3>2. Custom Format <span class="badge">-Fc</span></h3>
+        <p>
+            Creates a PostgreSQL custom-format archive.
+            This format is commonly used because it supports
+            flexible restoration.
+        </p>
 
-            <p>
-                Welcome to MySofwareJourney!
-                This section is dedicated to learning and documenting
-                PostgreSQL database backup techniques.
-            </p>
+        <div class="command">pg_dump -U rithika -Fc -f rithika_db_custom.custom -d rithika_db</div>
 
-            <br>
+        <div class="note">
+            <strong>Note:</strong> Custom format supports
+            compression and parallel restore using pg_restore.
+        </div>
+    </section>
 
-            <p>
-                PostgreSQL provides the pg_dump utility to create
-                logical backups of databases.
-            </p>
+    <section class="backup-card">
+        <h3>3. Directory Format <span class="badge">-Fd</span></h3>
+        <p>
+            Creates a backup in directory format.
+            This format is useful for large databases.
+        </p>
 
-            <p>
-                1. pg_dump -U rithika -Ft -f rithika_db_dump.tar -d rithika_db     > tar output and human readable. due to binary to text conversion it takes more cpu/time
-   
-	                -Ft --> F is for format t is for tar  . gzip can be used to compress output file
-	                tar output is single file, which is good for conversion. However, parallelism can't be used on tar for backup or restore
+        <div class="command">pg_dump -U rithika -Fd -j 4 -f rithika_db_directoryFormat -d rithika_db</div>
 
+        <div class="note">
+            <strong>Note:</strong> Directory format supports
+            parallel backup. The <strong>-j 4</strong> option
+            uses four parallel jobs.
+        </div>
+    </section>
 
-                2.   pg_dump -U rithika -Fc  -f e:\postgresql\rithika_db_custom.custom -d rithika_db  --> custom backup. it's not human readable. no parallel for backup. 
-			           but 	restore can be done in parallel. backup is compressed by default.
+    <section class="backup-card">
+        <h3>Important Backup Practices</h3>
+        <ul>
+            <li>Schedule database backups regularly.</li>
+            <li>Store backup files in a secure location.</li>
+            <li>Maintain copies in a separate storage location.</li>
+            <li>Test database restoration periodically.</li>
+            <li>Monitor backup jobs and verify their completion.</li>
+        </ul>
+    </section>
 
-                3. pg_dump -U rithika -Fd  -f e:\postgresql\rithika_db_directoryFormat -d rithika_db
-                   pg_dump -U rithika -Fd -j 4  -f e:\postgresql\rithika_db_directoryFormat2 -d rithika_db
+</main>
 
-	                parallelism can be used in directory format(-Fd) during backup & retsore
-
-            </p>
-
-            <div class="command">
-                pg_dump -U username -F c -d database_name -f backup.dump
-            </div>
-
-            <br>
-
-            <p>
-                Replace the username and database name with your
-                actual PostgreSQL credentials and database details.
-                Always store backups securely and test restoration
-                regularly.
-            </p>
-        </section>
-    </main>
-
-    <footer>
-        MySofwareJourney | Learn. Build. Grow.
-    </footer>
+<footer>
+    MySoftwareJourney | Learn. Build. Grow.
+</footer>
 
 </body>
 </html>
